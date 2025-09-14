@@ -4,8 +4,10 @@ import { Link } from 'react-router-dom';
 const FeatureCard: React.FC<{ icon: React.ReactNode; title: string; description: string; linkTo: string }> = ({ icon, title, description, linkTo }) => (
   <div className="bg-white p-6 rounded-lg shadow-lg hover:shadow-xl transition-shadow duration-300 flex flex-col">
     <div className="text-green-600 mb-4">{icon}</div>
+
     <h3 className="text-xl font-bold mb-2 text-gray-800">{title}</h3>
     <p className="text-gray-600 flex-grow">{description}</p>
+
     <Link to={linkTo} className="text-green-600 hover:text-green-800 font-semibold mt-4 self-start">
       Try now &rarr;
     </Link>
@@ -23,6 +25,7 @@ const Home: React.FC = () => {
   return (
     <div className="space-y-16">
       <section 
+
         className="relative bg-cover bg-center text-white py-24 px-4 rounded-lg overflow-hidden" 
         style={{ backgroundImage: `url('/hero-background.jpeg')` }}
       >
@@ -34,6 +37,7 @@ const Home: React.FC = () => {
             Get Started
           </Link>
         </div>
+
       </section>
 
       <section>
@@ -46,6 +50,7 @@ const Home: React.FC = () => {
                 icon={<CameraIcon />} title="AI Crop & Disease Detection"
                 description="Snap a photo of your crop for an instant diagnosis, along with treatment and prevention tips." linkTo="/detect"
             />
+
              <FeatureCard 
                 icon={<SparklesIcon />} title="Smart Crop Advisory"
                 description="Get recommendations for crops, fertilizers, and pests based on your soil and local weather." linkTo="/advisory"
@@ -58,6 +63,7 @@ const Home: React.FC = () => {
                 icon={<ChatBubbleLeftRightIcon />} title="AI Chat Assistant"
                 description="A multilingual farming-focused assistant for your personalized questions and guidance." linkTo="/chat"
             />
+
              <FeatureCard 
                 icon={<BookOpenIcon />} title="Farming Resources"
                 description="Extensive access to farming information and resources for learning and studying." linkTo="/resources"
@@ -71,12 +77,14 @@ const Home: React.FC = () => {
       
        <section className="text-center">
           <h2 className="text-3xl font-bold text-gray-800 mb-2">How It Works</h2>
+
           <p className="text-gray-600 mb-12">A simple process to get powerful insights.</p>
           <div className="flex flex-col md:flex-row justify-center items-center gap-8">
               <div className="flex flex-col items-center max-w-xs text-center"><div className="bg-green-100 text-green-700 rounded-full p-4 mb-3 text-2xl font-bold w-16 h-16 flex items-center justify-center">1</div><h3 className="font-semibold mb-1">Upload Details</h3><p className="text-gray-600 text-sm">Upload a picture of your crop or enter location and soil details.</p></div>
               <div className="text-gray-300 text-2xl hidden md:block">&rarr;</div>
                <div className="flex flex-col items-center max-w-xs text-center"><div className="bg-green-100 text-green-700 rounded-full p-4 mb-3 text-2xl font-bold w-16 h-16 flex items-center justify-center">2</div><h3 className="font-semibold mb-1">AI Analysis</h3><p className="text-gray-600 text-sm">Our AI model analyzes the data, identifying diseases or generating tailored advice.</p></div>
                <div className="text-gray-300 text-2xl hidden md:block">&rarr;</div>
+               
               <div className="flex flex-col items-center max-w-xs text-center"><div className="bg-green-100 text-green-700 rounded-full p-4 mb-3 text-2xl font-bold w-16 h-16 flex items-center justify-center">3</div><h3 className="font-semibold mb-1">Get Recommendations</h3><p className="text-gray-600 text-sm">Receive instant, actionable recommendations to improve your crop health and yield.</p></div>
           </div>
        </section>

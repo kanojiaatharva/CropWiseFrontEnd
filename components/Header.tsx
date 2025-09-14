@@ -1,4 +1,3 @@
-
 import React, { useState } from 'react';
 import { Link, NavLink } from 'react-router-dom';
 import { NAVIGATION_LINKS } from '../constants';
@@ -16,7 +15,9 @@ const Header: React.FC = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" d="M11.25 9.75v5.25a1.5 1.5 0 001.5 1.5h5.25a1.5 1.5 0 001.5-1.5v-5.25a1.5 1.5 0 00-1.5-1.5h-5.25a1.5 1.5 0 00-1.5 1.5z" />
                 <path strokeLinecap="round" strokeLinejoin="round" d="M2.25 9.75v5.25a1.5 1.5 0 001.5 1.5h5.25a1.5 1.5 0 001.5-1.5v-5.25a1.5 1.5 0 00-1.5-1.5H3.75a1.5 1.5 0 00-1.5 1.5z" />
              </svg>
-            <span className="text-xl font-bold text-green-700">CropWise</span>
+            <span className="text-xl font-bold text-green-700">
+              CropWise
+            </span>
           </Link>
           <nav className="hidden md:flex space-x-6">
             {NAVIGATION_LINKS.map((link) => (

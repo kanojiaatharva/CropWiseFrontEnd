@@ -5,6 +5,7 @@ import Loader from '../components/Loader';
 import PageTitle from '../components/PageTitle';
 
 const CropAdvisory: React.FC = () => {
+
     const [location, setLocation] = useState('');
     const [soilType, setSoilType] = useState('');
     const [cropHistory, setCropHistory] = useState('');
@@ -14,6 +15,7 @@ const CropAdvisory: React.FC = () => {
 
     const handleSubmit = useCallback(async (e: React.FormEvent) => {
         e.preventDefault();
+
         if (!location || !soilType) {
             setError('Please fill in at least Location and Soil Type.');
             return;
@@ -21,6 +23,7 @@ const CropAdvisory: React.FC = () => {
         setLoading(true);
         setError('');
         setAdvisory('');
+
         try {
             const result = await getCropAdvisory(location, soilType, cropHistory);
             setAdvisory(result);
@@ -30,9 +33,11 @@ const CropAdvisory: React.FC = () => {
         } finally {
             setLoading(false);
         }
+
     }, [location, soilType, cropHistory]);
 
     return (
+
         <div className="max-w-4xl mx-auto">
             <PageTitle
                 title="Smart Crop Advisory"
@@ -50,14 +55,18 @@ const CropAdvisory: React.FC = () => {
                         <div>
                             <label htmlFor="soilType" className="block text-sm font-medium text-gray-700">Soil Type</label>
                             <select id="soilType" value={soilType} onChange={(e) => setSoilType(e.target.value)} className="mt-1 block w-full px-3 py-2 bg-white border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-green-500 focus:border-green-500" required>
+                               
                                 <option value="" disabled>Select soil type</option>
                                 <option value="Alluvial">Alluvial Soil</option>
                                 <option value="Black">Black Soil</option>
                                 <option value="Red">Red Soil</option>
                                 <option value="Laterite">Laterite Soil</option>
-                                <option value="Desert">Desert Soil</option>
+
+                                <option value="Desert">Desert Soil</option>                                                                
                                 <option value="Mountain">Mountain Soil</option>
+                                
                             </select>
+
                         </div>
                         <div>
                             <label htmlFor="cropHistory" className="block text-sm font-medium text-gray-700">Previous Crop (Optional)</label>

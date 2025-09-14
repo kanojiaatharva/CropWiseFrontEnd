@@ -1,10 +1,10 @@
-
 import React, { useState, useCallback } from 'react';
 import { getMarketPriceAnalysis } from '../services/geminiService';
 import Loader from '../components/Loader';
 import PageTitle from '../components/PageTitle';
 
 const MarketPrices: React.FC = () => {
+
     const [crop, setCrop] = useState('');
     const [region, setRegion] = useState('');
     const [analysis, setAnalysis] = useState<string>('');
@@ -17,28 +17,38 @@ const MarketPrices: React.FC = () => {
             setError('Please provide both crop and region.');
             return;
         }
+
         setLoading(true);
         setError('');
         setAnalysis('');
+
         try {
             const result = await getMarketPriceAnalysis(crop, region);
             setAnalysis(result);
+
         } catch (err) {
+
             setError('An error occurred while fetching market data.');
             console.error(err);
+
         } finally {
             setLoading(false);
+
         }
+
     }, [crop, region]);
 
     return (
+
         <div className="max-w-4xl mx-auto">
+
             <PageTitle
                 title="Market Price Analysis"
                 subtitle="Get AI-powered insights into current and forecasted market prices for your crops."
             />
 
             <div className="bg-white p-8 rounded-xl shadow-lg">
+
                 <form onSubmit={handleSubmit} className="flex flex-col md:flex-row items-end gap-4 mb-8">
                     <div className="flex-grow w-full">
                         <label htmlFor="crop" className="block text-sm font-medium text-gray-700">Crop Name</label>
@@ -65,6 +75,7 @@ const MarketPrices: React.FC = () => {
                     )}
                      {analysis && <div className="prose prose-green max-w-none text-gray-700 whitespace-pre-wrap">{analysis}</div>}
                 </div>
+                
             </div>
         </div>
     );

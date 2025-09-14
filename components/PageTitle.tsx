@@ -5,7 +5,6 @@ interface PageTitleProps {
     title: string;
     subtitle: string;
 }
-
 const PageTitle: React.FC<PageTitleProps> = ({ title, subtitle }) => {
     return (
         <div className="text-center mb-12">
